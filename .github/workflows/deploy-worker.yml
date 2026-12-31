@@ -28,12 +28,10 @@ jobs:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VLESS_UUID: ${{ secrets.VLESS_UUID }}
-          WORKER_PASSWORD: ${{ secrets.WORKER_PASSWORD }}
         run: |
           test -n "$CF_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN"; exit 1; }
           test -n "$CF_ACCOUNT" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID"; exit 1; }
           test -n "$VLESS_UUID" || { echo "::error::Missing VLESS_UUID"; exit 1; }
-          test -n "$WORKER_PASSWORD" || { echo "::error::Missing WORKER_PASSWORD"; exit 1; }
 
       - name: Set Worker secrets
         env:
@@ -43,7 +41,6 @@ jobs:
           WORKER_PASSWORD: ${{ secrets.WORKER_PASSWORD }}
         run: |
           printf '%s' "$VLESS_UUID" | wrangler secret put UUID
-          printf '%s' "$WORKER_PASSWORD" | wrangler secret put PASSWORD
 
       - name: Deploy Worker
         env:
