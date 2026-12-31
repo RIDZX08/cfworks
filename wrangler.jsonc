@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ridzx-vless-ws",
-  "main": "src/index.js",
-  "compatibility_date": "2026-12-31"
+  "main": "_worker.js",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "preview_urls": false
 }
